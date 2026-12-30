@@ -165,7 +165,7 @@ def main():
         print("Tất cả các tiêu chí trọng tâm của Lab 2 trong bài giảng đã được kiểm thử thành công 100%!")
 
     except Exception as e:
-        print(f"❌ Lỗi trong quá trình demo: {e}", file=sys.stderr)
+        print(f"[ERR] Lỗi trong quá trình demo: {e}", file=sys.stderr)
     finally:
         print("\n[CLEAN] Đang dọn dẹp và dừng tất cả các tiến trình socket...")
         for n in nodes:
