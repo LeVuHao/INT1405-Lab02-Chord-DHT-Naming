@@ -204,7 +204,7 @@ class ChordNode:
         elif cmd == "SEND_DIRECT_MSG":
             msg = request["message"]
             from_id = request.get("from_id", "Unknown")
-            print(f"\n📩 [NODE {self.node_id} RECEIVED MSG] Từ Node {from_id}: '{msg}'")
+            print(f"\n[RECV] [NODE {self.node_id} RECEIVED MSG] Từ Node {from_id}: '{msg}'")
             with self.lock:
                 self.message_mailbox.append({"from": from_id, "text": msg, "time": time.time()})
             return {"status": "OK", "msg": f"Message received by Node {self.node_id}"}
@@ -460,7 +460,7 @@ class ChordNode:
         """
         info, holder_node_id = self.resolve_name(entity_name)
         if not info:
-            return False, f"❌ Không tìm thấy thông tin của thực thể '{entity_name}' trên DHT!"
+            return False, f"[ERR] Không tìm thấy thông tin của thực thể '{entity_name}' trên DHT!"
             
         target_ip = info.get("host")
         target_port = info.get("port")
@@ -474,14 +474,14 @@ class ChordNode:
         })
         
         if msg_res and msg_res.get("status") == "OK":
-            return True, f"✅ Đã gửi thành công tới {entity_name} ({target_ip}:{target_port}): '{message_text}'"
+            return True, f"[OK] Đã gửi thành công tới {entity_name} ({target_ip}:{target_port}): '{message_text}'"
         else:
-            return False, f"⚠️ Đã phân giải địa chỉ nhưng thực thể tại {target_ip}:{target_port} không phản hồi!"
+            return False, f"[WARN] Đã phân giải địa chỉ nhưng thực thể tại {target_ip}:{target_port} không phản hồi!"
 
     def print_status(self):
         """In bảng trạng thái Finger Table và Data Store trực quan"""
         print(f"\n{'='*55}")
-        print(f" 📍 TRẠNG THÁI NODE ID = {self.node_id} ({self.host}:{self.port})")
+        print(f" [NODE] TRẠNG THÁI NODE ID = {self.node_id} ({self.host}:{self.port})")
         print(f"{'='*55}")
         print(f" - Predecessor: {self.predecessor['id'] if self.predecessor else 'None'}")
         print(f" - Successor  : {self.successor['id']}")

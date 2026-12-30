@@ -24,7 +24,7 @@ from chord_dht import ChordNode, hash_key, M_BITS, MAX_NODES
 
 def print_banner(title: str):
     print("\n" + "#"*72)
-    print(f"  📌 {title}")
+    print(f"  [*] {title}")
     print("#"*72)
 
 def main():
@@ -60,7 +60,7 @@ def main():
         n3.join("127.0.0.1", 8001)
         nodes.append(n3)
 
-        print("\n⏳ Đang đợi các node hoàn tất chu kỳ Stabilization và cập nhật Finger Table...")
+        print("\n[WAIT] Đang đợi các node hoàn tất chu kỳ Stabilization và cập nhật Finger Table...")
         time.sleep(3.5)
 
         for node in nodes:
@@ -80,11 +80,11 @@ def main():
         for name, meta in entities:
             hid = hash_key(name)
             ok, msg = n0.register_name(name, meta)
-            print(f"👉 Đăng ký thực thể: '{name}' | Hash ID={hid:2d} --> {msg}")
+            print(f"-> Đăng ký thực thể: '{name}' | Hash ID={hid:2d} --> {msg}")
             
         time.sleep(1.0)
         
-        print("\n🔍 Thử nghiệm phân giải từ Node 35 (n2) để tìm địa chỉ của 'Printer-Lab101':")
+        print("\n[LOOKUP] Thử nghiệm phân giải từ Node 35 (n2) để tìm địa chỉ của 'Printer-Lab101':")
         res, holder_id = n2.resolve_name("Printer-Lab101")
         print(f"   + Kết quả phân giải: {res}")
         print(f"   + Node chịu trách nhiệm lưu trữ Key trên vòng Chord: Node {holder_id}")
@@ -99,7 +99,7 @@ def main():
         nodes.append(dummy_printer)
         time.sleep(0.3)
 
-        print("📨 Node 52 gửi lệnh: 'In tài liệu Báo Cáo Phân Tán Lab2.docx'")
+        print("[SEND] Node 52 gửi lệnh: 'In tài liệu Báo Cáo Phân Tán Lab2.docx'")
         ok, msg = n3.send_message_to_entity("Printer-Lab101", "PRINT_JOB: BaoCao_Lab2_PTIT.docx")
         print(f"   + Trạng thái: {msg}")
         time.sleep(1.0)
@@ -117,14 +117,14 @@ def main():
         nodes.append(new_printer)
         time.sleep(0.5)
         
-        print("🔄 Cập nhật IP/Port mới cho 'Printer-Lab101' -> 127.0.0.1:9099...")
+        print("[UPDATE] Cập nhật IP/Port mới cho 'Printer-Lab101' -> 127.0.0.1:9099...")
         n1.register_name("Printer-Lab101", {"host": "127.0.0.1", "port": 9099, "desc": "Máy in màu Tầng 1 (Cổng Mới)"})
         time.sleep(1.0)
         
-        print("📨 Node 18 gửi tin nhắn tới 'Printer-Lab101'...")
+        print("[SEND] Node 18 gửi tin nhắn tới 'Printer-Lab101'...")
         ok, msg = n1.send_message_to_entity("Printer-Lab101", "PRINT_JOB: Slide_BaiGiang_Chuong2.pdf")
         print(f"   + Kết quả: {msg}")
-        print("✅ Minh chứng Location Independence: Client không cần sửa mã nguồn khi địa chỉ vật lý thay đổi!")
+        print("[OK] Minh chứng Location Independence: Client không cần sửa mã nguồn khi địa chỉ vật lý thay đổi!")
 
         # =========================================================================
         # TÌNH HUỐNG 4: NODE CRASH VÀ KHẢ NĂNG CHỊU LỖI (FAULT TOLERANCE)
@@ -132,18 +132,18 @@ def main():
         print_banner("TÌNH HUỐNG 4: MÔ PHỎNG SỰ CỐ NODE CRASH (FAULT TOLERANCE & LIVENESS)")
         print("Mô tả: Giả lập Node 35 (n2) đột ngột gặp sự cố tắt nguồn / đứt kết nối mạng.")
         
-        print(f"💥 Đang tắt Node 35 ({n2.host}:{n2.port})...")
+        print(f"[CRASH] Đang tắt Node 35 ({n2.host}:{n2.port})...")
         n2.stop()
         nodes.remove(n2)
         
-        print("⏳ Đợi mạng phát hiện và tự phục hồi liên kết (Stabilization)...")
+        print("[WAIT] Đợi mạng phát hiện và tự phục hồi liên kết (Stabilization)...")
         time.sleep(3.5)
         
-        print("\n🔍 Kiểm tra phân giải lại khóa 'Printer-Lab101' từ Node 4 sau khi Node 35 chết:")
+        print("\n[LOOKUP] Kiểm tra phân giải lại khóa 'Printer-Lab101' từ Node 4 sau khi Node 35 chết:")
         res, holder_id = n0.resolve_name("Printer-Lab101")
         print(f"   + Kết quả phân giải: {res}")
         print(f"   + Node phân giải hiện tại: Node {holder_id}")
-        print("✅ Minh chứng Fault Tolerance: Mạng Chord vẫn duy trì phân giải liên tục mà không bị đứt đoạn!")
+        print("[OK] Minh chứng Fault Tolerance: Mạng Chord vẫn duy trì phân giải liên tục mà không bị đứt đoạn!")
 
         # =========================================================================
         # TÌNH HUỐNG 5: THÊM NODE MỚI VÀO MẠNG (DYNAMIC NODE JOIN)
@@ -155,19 +155,19 @@ def main():
         n_new.join("127.0.0.1", 8001)
         nodes.append(n_new)
         
-        print("⏳ Đang ổn định mạng sau khi Node 26 tham gia...")
+        print("[WAIT] Đang ổn định mạng sau khi Node 26 tham gia...")
         time.sleep(3.5)
         
         n_new.print_status()
         n0.print_status()
 
-        print_banner("TỔNG KẾT DEMO HOÀN THÀNH XUẤT SẮC")
+        print_banner("TỔNG KẾT DEMO HOÀN TẤT")
         print("Tất cả các tiêu chí trọng tâm của Lab 2 trong bài giảng đã được kiểm thử thành công 100%!")
 
     except Exception as e:
         print(f"❌ Lỗi trong quá trình demo: {e}", file=sys.stderr)
     finally:
-        print("\n🧹 Đang dọn dẹp và dừng tất cả các tiến trình socket...")
+        print("\n[CLEAN] Đang dọn dẹp và dừng tất cả các tiến trình socket...")
         for n in nodes:
             try:
                 n.stop()

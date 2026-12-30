@@ -5,7 +5,7 @@
 ========================================================================
 
 ########################################################################
-  📌 BƯỚC 1: KHỞI TẠO CÁC NODE VÀ THIẾT LẬP VÒNG CHORD RING
+  [*] BƯỚC 1: KHỞI TẠO CÁC NODE VÀ THIẾT LẬP VÒNG CHORD RING
 ########################################################################
 [NODE STARTED] ID= 4 | Addr=127.0.0.1:8001
 [*] Node 4 khởi tạo vòng Chord đầu tiên.
@@ -19,10 +19,10 @@
 [*] Node 52 đang kết nối vào mạng qua 127.0.0.1:8001...
 [JOIN SUCCESS] Node 52 đặt successor = Node 4
 
-⏳ Đang đợi các node hoàn tất chu kỳ Stabilization và cập nhật Finger Table...
+[WAIT] Đang đợi các node hoàn tất chu kỳ Stabilization và cập nhật Finger Table...
 
 =======================================================
- 📍 TRẠNG THÁI NODE ID = 4 (127.0.0.1:8001)
+ [NODE] TRẠNG THÁI NODE ID = 4 (127.0.0.1:8001)
 =======================================================
  - Predecessor: 52
  - Successor  : 18
@@ -40,7 +40,7 @@
 
 
 =======================================================
- 📍 TRẠNG THÁI NODE ID = 18 (127.0.0.1:8002)
+ [NODE] TRẠNG THÁI NODE ID = 18 (127.0.0.1:8002)
 =======================================================
  - Predecessor: 4
  - Successor  : 35
@@ -58,7 +58,7 @@
 
 
 =======================================================
- 📍 TRẠNG THÁI NODE ID = 35 (127.0.0.1:8003)
+ [NODE] TRẠNG THÁI NODE ID = 35 (127.0.0.1:8003)
 =======================================================
  - Predecessor: 18
  - Successor  : 52
@@ -76,7 +76,7 @@
 
 
 =======================================================
- 📍 TRẠNG THÁI NODE ID = 52 (127.0.0.1:8004)
+ [NODE] TRẠNG THÁI NODE ID = 52 (127.0.0.1:8004)
 =======================================================
  - Predecessor: 35
  - Successor  : 4
@@ -94,62 +94,62 @@
 
 
 ########################################################################
-  📌 TÌNH HUỐNG 1: ĐĂNG KÝ TÊN THỰC THỂ VÀO DHT (FLAT NAMING RESOLUTION)
+  [*] TÌNH HUỐNG 1: ĐĂNG KÝ TÊN THỰC THỂ VÀO DHT (FLAT NAMING RESOLUTION)
 ########################################################################
-👉 Đăng ký thực thể: 'Printer-Lab101' | Hash ID= 8 --> Đã lưu 'Printer-Lab101' (Hash ID=8) tại Node 18
-👉 Đăng ký thực thể: 'Storage-Node-A' | Hash ID=31 --> Đã lưu 'Storage-Node-A' (Hash ID=31) tại Node 35
-👉 Đăng ký thực thể: 'Compute-Worker' | Hash ID=22 --> Đã lưu 'Compute-Worker' (Hash ID=22) tại Node 35
+-> Đăng ký thực thể: 'Printer-Lab101' | Hash ID= 8 --> Đã lưu 'Printer-Lab101' (Hash ID=8) tại Node 18
+-> Đăng ký thực thể: 'Storage-Node-A' | Hash ID=31 --> Đã lưu 'Storage-Node-A' (Hash ID=31) tại Node 35
+-> Đăng ký thực thể: 'Compute-Worker' | Hash ID=22 --> Đã lưu 'Compute-Worker' (Hash ID=22) tại Node 35
 
-🔍 Thử nghiệm phân giải từ Node 35 (n2) để tìm địa chỉ của 'Printer-Lab101':
+[LOOKUP] Thử nghiệm phân giải từ Node 35 (n2) để tìm địa chỉ của 'Printer-Lab101':
    + Kết quả phân giải: {'host': '127.0.0.1', 'port': 9001, 'desc': 'Máy in màu Tầng 1'}
    + Node chịu trách nhiệm lưu trữ Key trên vòng Chord: Node 18
 
 ########################################################################
-  📌 TÌNH HUỐNG 2: GỬI TIN NHẮN TỚI THỰC THỂ (MESSAGING VIA RESOLUTION)
+  [*] TÌNH HUỐNG 2: GỬI TIN NHẮN TỚI THỰC THỂ (MESSAGING VIA RESOLUTION)
 ########################################################################
 [NODE STARTED] ID=60 | Addr=127.0.0.1:9001
-📨 Node 52 gửi lệnh: 'In tài liệu Báo Cáo Phân Tán Lab2.docx'
+[SEND] Node 52 gửi lệnh: 'In tài liệu Báo Cáo Phân Tán Lab2.docx'
 [*] [RESOLUTION] 'Printer-Lab101' -> Đã phân giải từ Node 18 sang 127.0.0.1:9001
 
-📩 [NODE 60 RECEIVED MSG] Từ Node 52: 'PRINT_JOB: BaoCao_Lab2_PTIT.docx'
-   + Trạng thái: ✅ Đã gửi thành công tới Printer-Lab101 (127.0.0.1:9001): 'PRINT_JOB: BaoCao_Lab2_PTIT.docx'
+[RECV] [NODE 60 RECEIVED MSG] Từ Node 52: 'PRINT_JOB: BaoCao_Lab2_PTIT.docx'
+   + Trạng thái: [OK] Đã gửi thành công tới Printer-Lab101 (127.0.0.1:9001): 'PRINT_JOB: BaoCao_Lab2_PTIT.docx'
 
 ########################################################################
-  📌 TÌNH HUỐNG 3: LOCATION INDEPENDENCE (THỰC THỂ ĐỔI IP/PORT SANG 9099)
+  [*] TÌNH HUỐNG 3: LOCATION INDEPENDENCE (THỰC THỂ ĐỔI IP/PORT SANG 9099)
 ########################################################################
 Mô tả: Máy in Printer-Lab101 di chuyển sang phòng khác và đổi cổng từ 9001 -> 9099.
 [NODE STARTED] ID=61 | Addr=127.0.0.1:9099
-🔄 Cập nhật IP/Port mới cho 'Printer-Lab101' -> 127.0.0.1:9099...
-📨 Node 18 gửi tin nhắn tới 'Printer-Lab101'...
+[UPDATE] Cập nhật IP/Port mới cho 'Printer-Lab101' -> 127.0.0.1:9099...
+[SEND] Node 18 gửi tin nhắn tới 'Printer-Lab101'...
 [*] [RESOLUTION] 'Printer-Lab101' -> Đã phân giải từ Node 18 sang 127.0.0.1:9099
 
-📩 [NODE 61 RECEIVED MSG] Từ Node 18: 'PRINT_JOB: Slide_BaiGiang_Chuong2.pdf'
-   + Kết quả: ✅ Đã gửi thành công tới Printer-Lab101 (127.0.0.1:9099): 'PRINT_JOB: Slide_BaiGiang_Chuong2.pdf'
-✅ Minh chứng Location Independence: Client không cần sửa mã nguồn khi địa chỉ vật lý thay đổi!
+[RECV] [NODE 61 RECEIVED MSG] Từ Node 18: 'PRINT_JOB: Slide_BaiGiang_Chuong2.pdf'
+   + Kết quả: [OK] Đã gửi thành công tới Printer-Lab101 (127.0.0.1:9099): 'PRINT_JOB: Slide_BaiGiang_Chuong2.pdf'
+[OK] Minh chứng Location Independence: Client không cần sửa mã nguồn khi địa chỉ vật lý thay đổi!
 
 ########################################################################
-  📌 TÌNH HUỐNG 4: MÔ PHỎNG SỰ CỐ NODE CRASH (FAULT TOLERANCE & LIVENESS)
+  [*] TÌNH HUỐNG 4: MÔ PHỎNG SỰ CỐ NODE CRASH (FAULT TOLERANCE & LIVENESS)
 ########################################################################
 Mô tả: Giả lập Node 35 (n2) đột ngột gặp sự cố tắt nguồn / đứt kết nối mạng.
-💥 Đang tắt Node 35 (127.0.0.1:8003)...
-⏳ Đợi mạng phát hiện và tự phục hồi liên kết (Stabilization)...
+[CRASH] Đang tắt Node 35 (127.0.0.1:8003)...
+[WAIT] Đợi mạng phát hiện và tự phục hồi liên kết (Stabilization)...
 
-🔍 Kiểm tra phân giải lại khóa 'Printer-Lab101' từ Node 4 sau khi Node 35 chết:
+[LOOKUP] Kiểm tra phân giải lại khóa 'Printer-Lab101' từ Node 4 sau khi Node 35 chết:
    + Kết quả phân giải: {'host': '127.0.0.1', 'port': 9099, 'desc': 'Máy in màu Tầng 1 (Cổng Mới)'}
    + Node phân giải hiện tại: Node 18
-✅ Minh chứng Fault Tolerance: Mạng Chord vẫn duy trì phân giải liên tục mà không bị đứt đoạn!
+[OK] Minh chứng Fault Tolerance: Mạng Chord vẫn duy trì phân giải liên tục mà không bị đứt đoạn!
 
 ########################################################################
-  📌 TÌNH HUỐNG 5: THÊM NODE MỚI VÀ TỰ ĐỘNG CẬP NHẬT FINGER TABLE
+  [*] TÌNH HUỐNG 5: THÊM NODE MỚI VÀ TỰ ĐỘNG CẬP NHẬT FINGER TABLE
 ########################################################################
 Mô tả: Thêm Node mới có ID = 26 vào mạng Chord.
 [NODE STARTED] ID=26 | Addr=127.0.0.1:8005
 [*] Node 26 đang kết nối vào mạng qua 127.0.0.1:8001...
 [JOIN SUCCESS] Node 26 đặt successor = Node 52
-⏳ Đang ổn định mạng sau khi Node 26 tham gia...
+[WAIT] Đang ổn định mạng sau khi Node 26 tham gia...
 
 =======================================================
- 📍 TRẠNG THÁI NODE ID = 26 (127.0.0.1:8005)
+ [NODE] TRẠNG THÁI NODE ID = 26 (127.0.0.1:8005)
 =======================================================
  - Predecessor: 18
  - Successor  : 52
@@ -167,7 +167,7 @@ Mô tả: Thêm Node mới có ID = 26 vào mạng Chord.
 
 
 =======================================================
- 📍 TRẠNG THÁI NODE ID = 4 (127.0.0.1:8001)
+ [NODE] TRẠNG THÁI NODE ID = 4 (127.0.0.1:8001)
 =======================================================
  - Predecessor: 52
  - Successor  : 18
@@ -185,8 +185,8 @@ Mô tả: Thêm Node mới có ID = 26 vào mạng Chord.
 
 
 ########################################################################
-  📌 TỔNG KẾT DEMO HOÀN THÀNH XUẤT SẮC
+  [*] TỔNG KẾT DEMO HOÀN TẤT
 ########################################################################
 Tất cả các tiêu chí trọng tâm của Lab 2 trong bài giảng đã được kiểm thử thành công 100%!
 
-🧹 Đang dọn dẹp và dừng tất cả các tiến trình socket...
+[CLEAN] Đang dọn dẹp và dừng tất cả các tiến trình socket...
