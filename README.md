@@ -49,5 +49,15 @@ python demo_scenarios.py
 ### 5. Ảnh chụp màn hình kết quả chạy chương trình
 ![Kết quả chạy chương trình Lab 02](screenshots/demo_output.png)
 
-- Log đầy đủ của lần chạy kiểm thử gần nhất được lưu tại: [`output/run_output.txt`](output/run_output.txt)
-- Báo cáo chi tiết định dạng Word đính kèm tại: [`docs/Bao_Cao_Lab2_Chord_DHT.docx`](docs/Bao_Cao_Lab2_Chord_DHT.docx)
+### 6. Báo cáo thiết kế, Phân tích kỹ thuật & Kết quả kiểm thử
+#### 6.1. Thiết kế kiến trúc & Định tuyến Chord DHT
+- Không gian định danh `M_BITS = 6` (`0..63`) dùng hàm băm `SHA-1 mod 64`. Mạng khởi tạo gồm 4 node `ID = 4, 18, 35, 52` lắng nghe qua TCP Socket (`127.0.0.1:8001–8004`), đồng bộ luồng bằng `threading.RLock()`.
+- Mọi RPC (`FIND_SUCCESSOR`, `GET_PREDECESSOR`, `GET_SUCCESSOR_LIST`, `NOTIFY`, `STORE_KEY`, `GET_KEY`, `TRANSFER_KEYS`, `SEND_DIRECT_MSG`) đi hoàn toàn qua TCP Socket (`_send_rpc`).
+- Bảng `Finger Table` tại mỗi node cập nhật định kỳ toàn bộ 6 mục `(ID + 2^i) mod 64` giúp thu hẹp không gian tìm kiếm theo lũy thừa bậc 2, đạt chi phí `O(log N)`.
+
+#### 6.2. Location Independence & Khả năng chịu lỗi
+- **Location Independence:** Client chỉ gửi tin theo tên phẳng `'Printer-Lab101'`; khi thiết bị đổi cổng từ `9001` sang `9099` và cập nhật lại bản ghi DHT, `Node 18` tự phân giải sang địa chỉ mới và chuyển thông điệp thành công.
+- **Fault Tolerance & Dynamic Join:** Duy trì `successor_list` (tối đa 3 nút kế tiếp) và `replica_store` trên successor. Khi `Node 35` tắt đột ngột, vòng Chord tự khôi phục liên kết để tiếp tục phân giải; khi `Node 26` tham gia (`join`), dữ liệu trong khoảng trách nhiệm được bàn giao qua `TRANSFER_KEYS` và Finger Table hội tụ chính xác.
+
+- Log đầy đủ của lần chạy kiểm thử gần nhất: [`output/run_output.txt`](output/run_output.txt)
+- Báo cáo chi tiết định dạng Word đính kèm: [`docs/Bao_Cao_Lab2_Chord_DHT.docx`](docs/Bao_Cao_Lab2_Chord_DHT.docx)
